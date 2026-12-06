@@ -280,7 +280,7 @@ const templates = [
 
 writeBundle({
   slug: "tw-prints-landing",
-  name: { ar: "مجموعة الطباعة حسب الطلب", en: "Custom prints" },
+  name: { ar: "مجموعة الطباعة حسب الطلب", en: "Saji Custom prints" },
   description: {
     ar: "صفحتا هبوط لمتاجر الطباعة حسب الطلب. مطبعة تعرض مصمم التيشيرت وأسعار الكميات وطرق الطباعة وفحص الملف والمنتجات، وحبر تختصر الطريق إلى المنتجات والكميات والآراء.",
     en: "Two landing pages for print-on-demand stores. Matbaa shows a tee designer, quantity pricing, print methods, a file check and products. Hibr goes straight to products, quantities and reviews.",

@@ -1,0 +1,288 @@
+import { L, px, text, area, plain, color, image, url, collection, buyHint, headerFields, footerFields, statsFields, brandsFields, partnersFields, contactFields, reelsFields, offerFields, writeBundle } from "./kit.mjs";
+
+const IMG = {
+  hero: px(27893069, 900),
+  screen: px(1509308, 700), b: px(9314012, 700), c: px(27893067, 700), mug: px(37984754, 700), mug2: px(7375049, 700),
+  shelf: px(39361143, 700), press: px(6620972, 700), roll: px(1440504, 700), press2: px(6620992, 700), press3: px(6620970, 700),
+  heat: px(25315850, 700), cloth: px(9462682, 700), tee: px(12025472, 700), tee2: px(9558716, 700), tee3: px(12039633, 700),
+  black: px(8532616, 700), model: px(8217291, 700), model2: px(8217313, 700), plate: px(5727002, 700),
+  shop: px(6620973, 700), shop2: px(6620993, 700), shop3: px(6620983, 700), shop4: px(6620985, 700),
+  thumb: px(12025472, 200),
+};
+
+const components = [
+  {
+    title: "رأس الورق الممزّق",
+    icon: "sicon-store",
+    name: "press-bar",
+    props: { "min-height": "100px" },
+    fields: headerFields({
+      thumbDesc: "المقاس المقترح 136×104 بكسل. تظهر بحجم ٣٤×٢٦ بكسل.",
+      bars: [
+        ["اطبع من قطعة واحدة", "Print from a single piece", "image", "", IMG.thumb, "right"],
+        ["بروفة رقمية مجانية قبل الطباعة", "Free digital proof before printing", "icon", "sicon-eye", "", "still"],
+        ["تسليم خلال ٣ أيام عمل", "Ready in 3 working days", "icon", "sicon-shipping-fast", "", "right"],
+      ],
+      brand: ["مطبعة", "Matbaa"], mark: ["CMYK · طباعة حسب الطلب", "CMYK · print on demand"],
+      links: [[["صمّم", "Design"], "#design"], [["الكميات", "Quantity"], "#quantity"], [["الطرق", "Methods"], "#methods"], [["المنتجات", "Products"], "#products"]],
+      fontDesc: "الافتراضي خط المتجر من سلة. فعّله فقط إذا أردت خط القلمي للعناوين والمراعي للنص.",
+    }),
+  },
+  {
+    title: "واجهة المطبعة",
+    icon: "sicon-image",
+    name: "press-hero",
+    props: { "min-height": "600px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("طباعة حسب الطلب", "Print on demand")),
+      text("title", "العنوان", L("فكرتك", "Your idea")),
+      text("title_accent", "الكلمة الملونة", L("مطبوعة", "in print")),
+      area("text", "النص", L("تيشيرتات وأكواب وأكياس وملصقات بتصميمك، من قطعة واحدة إلى آلاف القطع.", "Tees, mugs, totes and stickers with your design, from one piece to thousands.")),
+      collection("chips", "ميزة", [text("label", "النص", L("", ""), { max: 24 })], [{ label: L("بدون حد أدنى", "No minimum") }, { label: L("ألوان ثابتة", "Fast colours") }, { label: L("بروفة مجانية", "Free proof") }], 0, 4),
+      image("image", "الصورة", "المقاس المقترح 900×1100 بكسل.", IMG.hero),
+      plain("price", "السعر يبدأ من (رقم)", "35"),
+      text("button", "نص الزر", L("ابدأ التصميم", "Start designing")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "صمّم تيشيرتك",
+    icon: "sicon-edit",
+    name: "tee-designer",
+    props: { "min-height": "540px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("جرّب الآن", "Try it now")),
+      text("title", "العنوان", L("اكتب، اختر اللون والمكان", "Type, pick the colour and the spot")),
+      area("text", "النص", L("", "")),
+      text("placeholder", "النص المبدئي", L("فريق الجمعة", "Friday crew")),
+      plain("base_price", "سعر التيشيرت", "45"),
+      collection("shades", "لون", [text("name", "الاسم", L("", ""), { max: 16 }), color("color", "لون القماش", "#ffffff"), color("ink", "لون الحبر", "#111111")], [
+        { name: L("أبيض", "White"), color: "#ffffff", ink: "#111111" }, { name: L("أسود", "Black"), color: "#1a1a1a", ink: "#ffd400" }, { name: L("رملي", "Sand"), color: "#d9c7a4", ink: "#3a2a1a" }, { name: L("كحلي", "Navy"), color: "#1f2b4d", ink: "#ffffff" },
+      ], 1, 8),
+      collection("spots", "مكان الطباعة", [text("name", "الاسم", L("", ""), { max: 16 }), plain("kind", "النوع (front أو pocket أو full)", "front"), plain("price", "سعر إضافي", "0")], [
+        { name: L("أمامي", "Front"), kind: "front", price: "15" }, { name: L("جيب", "Pocket"), kind: "pocket", price: "8" }, { name: L("كامل", "Full"), kind: "full", price: "30" },
+      ], 1, 3),
+      text("button", "نص الزر", L("اطلب التصميم", "Order this design")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "أسعار الكميات",
+    icon: "sicon-calculator",
+    name: "qty-tiers",
+    props: { "min-height": "460px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("الجملة", "Bulk")),
+      text("title", "العنوان", L("كلما زادت الكمية قلّ السعر", "More pieces, lower price")),
+      area("text", "النص", L("", "")),
+      plain("start", "الكمية عند الفتح", "20"), plain("max", "أقصى كمية في الشريط", "500"),
+      collection("tiers", "شريحة", [plain("from", "من كمية", "1"), plain("price", "سعر القطعة", "45")], [
+        { from: "1", price: "55" }, { from: "10", price: "45" }, { from: "50", price: "36" }, { from: "100", price: "29" }, { from: "300", price: "22" },
+      ], 1, 8),
+      text("note", "ملاحظة", L("الأسعار لتيشيرت قطن بطباعة أمامية.", "Prices are for a cotton tee with a front print.")),
+      text("button", "نص الزر", L("اطلب عرض سعر", "Request a quote")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "طرق الطباعة",
+    icon: "sicon-list",
+    name: "print-methods",
+    props: { "min-height": "480px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("الطرق", "Methods")),
+      text("title", "العنوان", L("أي طريقة تناسب تصميمك؟", "Which method suits your design?")),
+      area("text", "النص", L("", "")),
+      collection("items", "طريقة", [text("name", "الاسم", L("", ""), { max: 20 }), text("min", "أقل كمية", L("", ""), { max: 20 }), text("days", "مدة التسليم", L("", ""), { max: 20 }), area("good", "المزايا (سطر لكل ميزة)", L("", "")), area("bad", "العيوب (سطر لكل عيب)", L("", ""))], [
+        { name: L("DTF", "DTF"), min: L("قطعة", "1 pc"), days: L("يومان", "2 days"), good: L("ألوان كاملة وتدرجات\nيناسب كل الأقمشة", "Full colour and gradients\nWorks on all fabrics"), bad: L("ملمس خفيف فوق القماش", "Slight feel on the fabric") },
+        { name: L("سلك سكرين", "Screen print"), min: L("٥٠ قطعة", "50 pcs"), days: L("٥ أيام", "5 days"), good: L("أقوى ثبات\nأرخص للكميات", "Most durable\nCheapest in bulk"), bad: L("لون لكل شاشة\nحد أدنى", "One colour per screen\nMinimum order") },
+        { name: L("سبلميشن", "Sublimation"), min: L("قطعة", "1 pc"), days: L("يومان", "2 days"), good: L("يدخل في القماش\nمثالي للأكواب", "Dyes into fabric\nIdeal for mugs"), bad: L("بوليستر وأسطح فاتحة فقط", "Polyester and light surfaces only") },
+        { name: L("تطريز", "Embroidery"), min: L("١٠ قطع", "10 pcs"), days: L("٤ أيام", "4 days"), good: L("فخم ويعيش طويلاً", "Premium and long-lasting"), bad: L("تفاصيل صغيرة محدودة", "Limited fine detail") },
+      ], 1, 6),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "هل ملفك جاهز؟",
+    icon: "sicon-check",
+    name: "file-ready",
+    props: { "min-height": "440px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("قبل الرفع", "Before upload")),
+      text("title", "العنوان", L("افحص ملفك في دقيقة", "Check your file in a minute")),
+      area("text", "النص", L("", "")),
+      collection("items", "بند", [text("title", "البند", L("", ""), { max: 50 }), text("hint", "توضيح", L("", ""), { max: 80 })], [
+        { title: L("الدقة ٣٠٠ نقطة", "300 dpi resolution"), hint: L("أو ملف متجه PDF/SVG", "Or a vector PDF/SVG") },
+        { title: L("خلفية شفافة", "Transparent background"), hint: L("PNG بدون خلفية بيضاء", "PNG with no white box") },
+        { title: L("الخطوط محوّلة", "Fonts outlined"), hint: L("حتى لا يتغير الخط", "So fonts do not change") },
+        { title: L("الألوان CMYK", "CMYK colours"), hint: L("أو أرسل رموز بانتون", "Or send Pantone codes") },
+      ], 1, 10),
+      text("button", "نص الزر", L("ارفع ملفك", "Upload your file")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "منتجات للطباعة",
+    icon: "sicon-box",
+    name: "blank-goods",
+    props: { "min-height": "560px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("المنتجات", "Products")),
+      text("title", "العنوان", L("اختر ما تطبع عليه", "Pick what to print on")),
+      area("text", "النص", L("", "")),
+      collection("items", "منتج", [text("name", "الاسم", L("", ""), { max: 30 }), text("note", "وصف", L("", ""), { max: 40 }), plain("price", "يبدأ من", "0"), image("image", "الصورة", "المقاس المقترح 600×600 بكسل.")], [
+        { name: L("تيشيرت قطن", "Cotton tee"), note: L("١٨٠ غرام", "180 gsm"), price: "35", image: IMG.tee },
+        { name: L("كوب سيراميك", "Ceramic mug"), note: L("١١ أونصة", "11 oz"), price: "25", image: IMG.mug },
+        { name: L("تيشيرت أسود", "Black tee"), note: L("قطن ممشط", "Combed cotton"), price: "39", image: IMG.black },
+        { name: L("لوحة قماش", "Canvas print"), note: L("بإطار خشب", "Wood frame"), price: "79", image: IMG.cloth },
+        { name: L("طقم أكواب", "Mug set"), note: L("٤ قطع", "4 pieces"), price: "89", image: IMG.mug2 },
+        { name: L("تيشيرت أوفر سايز", "Oversize tee"), note: L("٢٢٠ غرام", "220 gsm"), price: "49", image: IMG.tee2 },
+      ], 1, 16),
+      text("button", "نص الزر", L("كل المنتجات", "All products")),
+      url("url", "رابط الزر", "", buyHint),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "جدار البروفات",
+    icon: "sicon-chat",
+    name: "proof-wall",
+    props: { "min-height": "420px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("آراء", "Reviews")),
+      text("title", "العنوان", L("وافقوا على البروفة", "They approved the proof")),
+      area("text", "النص", L("", "")),
+      collection("items", "رأي", [area("text", "الرأي", L("", "")), text("name", "الاسم", L("", ""), { max: 30 }), text("job", "الطلب", L("", ""), { max: 30 })], [
+        { text: L("طبعنا ٢٠٠ تيشيرت للفعالية والألوان ثابتة بعد الغسيل.", "We printed 200 tees for the event; colours held after washing."), name: L("نادي الجري", "Run club"), job: L("٢٠٠ تيشيرت", "200 tees") },
+        { text: L("البروفة الرقمية وفّرت علينا خطأ في الشعار.", "The digital proof caught a logo mistake for us."), name: L("مقهى السطح", "Rooftop café"), job: L("أكواب", "Mugs") },
+        { text: L("طلبت قطعة واحدة هدية ووصلت بأحلى تغليف.", "I ordered a single gift piece and it came beautifully wrapped."), name: L("رهف", "Rahaf"), job: L("تيشيرت", "One tee") },
+      ], 1, 9),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "أسئلة الطباعة",
+    icon: "sicon-help",
+    name: "press-faq",
+    props: { "min-height": "420px" },
+    fields: [
+      text("kicker", "السطر العلوي", L("أسئلة", "Questions")),
+      text("title", "العنوان", L("قبل الطباعة", "Before we print")),
+      area("text", "النص", L("", "")),
+      collection("items", "سؤال", [text("q", "السؤال", L("", ""), { max: 160 }), area("a", "الجواب", L("", ""))], [
+        { q: L("هل ترسلون بروفة؟", "Do you send a proof?"), a: L("نعم، بروفة رقمية مجانية ولا نطبع قبل موافقتك.", "Yes, a free digital proof; nothing prints before you approve.") },
+        { q: L("هل تصممون لي؟", "Can you design for me?"), a: L("نعم، عندنا مصمم يجهز الفكرة مقابل رسوم بسيطة.", "Yes, our designer can prepare it for a small fee.") },
+        { q: L("هل الطباعة تتحمل الغسيل؟", "Does the print survive washing?"), a: L("نعم، اغسلها مقلوبة بماء بارد ولا تكوِ الطباعة مباشرة.", "Yes; wash inside out in cold water and do not iron the print directly.") },
+      ], 1, 12),
+      color("bg_color", "لون الخلفية"),
+    ],
+  },
+  {
+    title: "دوائر الحبر (إحصائيات)",
+    icon: "sicon-chart",
+    name: "press-counter",
+    props: { "min-height": "320px" },
+    fields: statsFields({
+      kicker: ["بالأرقام", "In numbers"], title: ["من المطبعة", "From the press"],
+      items: [[["٩٢٠٠٠", "92,000"], ["قطعة مطبوعة", "pieces printed"]], [["١", "1"], ["قطعة حد أدنى", "piece minimum"]], [["٣", "3"], ["أيام للتسليم", "days to deliver"]], [["٤٠", "40"], ["منتجاً للطباعة", "printable products"]]],
+    }),
+  },
+  {
+    title: "شبكة الحبر (ماركات)",
+    icon: "sicon-award",
+    name: "ink-brands",
+    props: { "min-height": "320px" },
+    fields: brandsFields({
+      kicker: ["الأقسام", "Departments"], title: ["ما نطبعه", "What we print"],
+      items: [
+        [["ملابس", "Apparel"], ["١٦ موديلاً", "16 styles"], IMG.model],
+        [["أكواب", "Mugs"], ["٨ أنواع", "8 types"], IMG.mug],
+        [["لوحات", "Canvas"], ["٦ مقاسات", "6 sizes"], IMG.cloth],
+        [["شركات", "Corporate"], ["طلبات كبيرة", "Big orders"], IMG.shop],
+        [["مناسبات", "Events"], ["طلبات سريعة", "Rush orders"], IMG.model2],
+        [["ملصقات", "Stickers"], ["كل الأشكال", "Any shape"], IMG.plate],
+      ],
+    }),
+  },
+  {
+    title: "عيّنات بانتون (شركاء النجاح)",
+    icon: "sicon-users",
+    name: "press-partners",
+    props: { "min-height": "300px" },
+    fields: partnersFields({
+      kicker: ["شركاء النجاح", "Our partners"], title: ["ألوان شركائنا", "Our partners' colours"],
+      text: ["مصانع أقمشة وموردو أحبار وشركات شحن نطبع معهم منذ سنوات.", "Fabric mills, ink suppliers and couriers we have printed with for years."],
+      items: [[["مصنع القطن", "Cotton mill"], ["أقمشة", "Fabric"]], [["مورد الأحبار", "Ink supplier"], ["أحبار", "Inks"]], [["استوديو التصميم", "Design studio"], ["تصميم", "Design"]], [["البريد السريع", "Express post"], ["شحن", "Delivery"]]],
+    }),
+  },
+  {
+    title: "مكتب الطلبات (تواصل سريع)",
+    icon: "sicon-phone",
+    name: "print-desk",
+    props: { "min-height": "300px" },
+    fields: contactFields({
+      kicker: ["تواصل سريع", "Quick contact"], title: ["طلب كبير لشركتك؟", "A big order for your company?"],
+      text: ["أرسل الشعار والكمية ونرد عليك بعرض سعر وبروفة خلال ساعات.", "Send the logo and quantity; we reply with a quote and proof within hours."],
+      phoneText: ["اتصل بالمطبعة", "Call the print shop"], waText: ["أرسل الشعار", "Send the logo"],
+      waMessage: ["مرحباً، أريد عرض سعر طباعة", "Hello, I would like a print quote"],
+      hours: ["السبت إلى الخميس ٩ص–٩م", "Sat–Thu 9 am–9 pm"],
+    }),
+  },
+  {
+    title: "فوتر ورقة التلامس",
+    icon: "sicon-store",
+    name: "sheet-footer",
+    props: { "min-height": "300px" },
+    fields: footerFields({
+      announce: ["بروفة رقمية مجانية — بدون حد أدنى للكمية", "Free digital proof — no minimum order"],
+      brand: ["مطبعة", "Matbaa"], mark: ["إطار ٠١ · CMYK", "FRAME 01 · CMYK"],
+      about: ["مطبعة سعودية للطباعة حسب الطلب على الملابس والأكواب والهدايا.", "A Saudi print-on-demand shop for apparel, mugs and gifts."],
+      payBg: "#ffffff", payInk: "#111111", payAccent: "#e6007e",
+      col1Title: ["المتجر", "Shop"],
+      col1: [[["المنتجات", "Products"], "#products"], [["صمّم", "Design"], "#design"], [["الكميات", "Quantity"], "#quantity"]],
+      col2: [[["طرق الطباعة", "Methods"], "#methods"], [["الأسئلة", "Questions"], "#faq"], [["تواصل معنا", "Contact"], "#contact"]],
+      copyright: ["© ٢٠٢٦ مطبعة. جميع الحقوق محفوظة.", "© 2026 Matbaa. All rights reserved."],
+      waMessage: ["مرحباً، عندي سؤال عن الطباعة", "Hello, I have a question about printing"],
+      waBg: "#ffd400", waInk: "#111111", topBg: "#ffffff", topInk: "#111111",
+    }),
+  },
+  {
+    title: "لقطات المطبعة (ريلز)",
+    icon: "sicon-image",
+    name: "press-reels",
+    props: { "min-height": "560px" },
+    fields: reelsFields({ kicker: ["من المطبعة", "From the press"], title: ["شاهد الحبر على القماش", "Watch ink meet fabric"], text: ["", ""],
+      items: [
+        ["https://videos.pexels.com/video-files/6962434/6962434-sd_540_960_30fps.mp4", "https://images.pexels.com/videos/6962434/pexels-photo-6962434.jpeg?auto=compress&cs=tinysrgb&w=600", ["الشاشة", "The screen"], ["سحب الحبر", "Pulling ink"], ["طرق الطباعة", "Methods"], "#methods"],
+        ["https://videos.pexels.com/video-files/8085485/8085485-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8085485/pexels-photo-8085485.jpeg?auto=compress&cs=tinysrgb&w=600", ["المكبس", "The press"], ["حرارة وضغط", "Heat and pressure"], ["المنتجات", "Products"], "#products"],
+        ["https://videos.pexels.com/video-files/8086291/8086291-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8086291/pexels-photo-8086291.jpeg?auto=compress&cs=tinysrgb&w=600", ["التجفيف", "Curing"], ["قبل التغليف", "Before packing"], ["", ""], ""],
+        ["https://videos.pexels.com/video-files/8088572/8088572-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8088572/pexels-photo-8088572.jpeg?auto=compress&cs=tinysrgb&w=600", ["التسليم", "Delivery"], ["فتح الطلب", "Unboxing"], ["صمّم", "Design"], "#design"],
+      ] }),
+  },
+  {
+    title: "كوبون مثقّب (نافذة الخصم)",
+    icon: "sicon-star",
+    name: "press-offer",
+    props: { "min-height": "320px" },
+    fields: offerFields({ kicker: ["كوبون · قص هنا ✂", "Coupon · cut here ✂"], title: ["خصم على أول طباعة", "Off your first print"], text: ["أرسل التصميم واستخدم الكود، والبروفة مجانية دائماً.", "Send your design and use the code; the proof is always free."], percent: ["٢٠٪", "20%"], code: "INK20", note: ["على الطلبات من ١٠ قطع فأكثر.", "On orders of 10 pieces or more."], button: ["ابدأ التصميم", "Start designing"], image: IMG.press }),
+  },
+];
+
+const tail = ["press-counter", "ink-brands", "press-partners", "print-desk", "press-offer", "sheet-footer"];
+const templates = [
+  { name: "matbaa", is_default: true, primary_color: "#e6007e", order: ["press-bar", "press-hero", "tee-designer", "qty-tiers", "print-methods", "file-ready", "blank-goods", "proof-wall", "press-reels", "press-faq", ...tail] },
+  { name: "hibr", is_default: false, primary_color: "#00a3e0", order: ["press-bar", "press-hero", "blank-goods", "qty-tiers", "proof-wall", "press-reels", "press-faq", ...tail] },
+];
+
+writeBundle({
+  slug: "tw-prints-landing",
+  name: { ar: "مجموعة الطباعة حسب الطلب", en: "Custom prints" },
+  description: {
+    ar: "صفحتا هبوط لمتاجر الطباعة حسب الطلب. مطبعة تعرض مصمم التيشيرت وأسعار الكميات وطرق الطباعة وفحص الملف والمنتجات، وحبر تختصر الطريق إلى المنتجات والكميات والآراء.",
+    en: "Two landing pages for print-on-demand stores. Matbaa shows a tee designer, quantity pricing, print methods, a file check and products. Hibr goes straight to products, quantities and reviews.",
+  },
+}, components, templates);

@@ -165,6 +165,19 @@ const components = [
     ],
   },
   {
+    title: "لقطات المطبعة (ريلز)",
+    icon: "sicon-image",
+    name: "press-reels",
+    props: { "min-height": "560px" },
+    fields: reelsFields({ kicker: ["من المطبعة", "From the press"], title: ["شاهد الحبر على القماش", "Watch ink meet fabric"], text: ["", ""],
+      items: [
+        ["https://videos.pexels.com/video-files/6962434/6962434-sd_540_960_30fps.mp4", "https://images.pexels.com/videos/6962434/pexels-photo-6962434.jpeg?auto=compress&cs=tinysrgb&w=600", ["الشاشة", "The screen"], ["سحب الحبر", "Pulling ink"], ["طرق الطباعة", "Methods"], "#methods"],
+        ["https://videos.pexels.com/video-files/8085485/8085485-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8085485/pexels-photo-8085485.jpeg?auto=compress&cs=tinysrgb&w=600", ["المكبس", "The press"], ["حرارة وضغط", "Heat and pressure"], ["المنتجات", "Products"], "#products"],
+        ["https://videos.pexels.com/video-files/8086291/8086291-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8086291/pexels-photo-8086291.jpeg?auto=compress&cs=tinysrgb&w=600", ["التجفيف", "Curing"], ["قبل التغليف", "Before packing"], ["", ""], ""],
+        ["https://videos.pexels.com/video-files/8088572/8088572-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8088572/pexels-photo-8088572.jpeg?auto=compress&cs=tinysrgb&w=600", ["التسليم", "Delivery"], ["فتح الطلب", "Unboxing"], ["صمّم", "Design"], "#design"],
+      ] }),
+  },
+  {
     title: "أسئلة الطباعة",
     icon: "sicon-help",
     name: "press-faq",
@@ -233,6 +246,13 @@ const components = [
     }),
   },
   {
+    title: "كوبون مثقّب (نافذة الخصم)",
+    icon: "sicon-star",
+    name: "press-offer",
+    props: { "min-height": "320px" },
+    fields: offerFields({ kicker: ["كوبون · قص هنا ✂", "Coupon · cut here ✂"], title: ["خصم على أول طباعة", "Off your first print"], text: ["أرسل التصميم واستخدم الكود، والبروفة مجانية دائماً.", "Send your design and use the code; the proof is always free."], percent: ["٢٠٪", "20%"], code: "INK20", note: ["على الطلبات من ١٠ قطع فأكثر.", "On orders of 10 pieces or more."], button: ["ابدأ التصميم", "Start designing"], image: IMG.press }),
+  },
+  {
     title: "فوتر ورقة التلامس",
     icon: "sicon-store",
     name: "sheet-footer",
@@ -249,26 +269,6 @@ const components = [
       waMessage: ["مرحباً، عندي سؤال عن الطباعة", "Hello, I have a question about printing"],
       waBg: "#ffd400", waInk: "#111111", topBg: "#ffffff", topInk: "#111111",
     }),
-  },
-  {
-    title: "لقطات المطبعة (ريلز)",
-    icon: "sicon-image",
-    name: "press-reels",
-    props: { "min-height": "560px" },
-    fields: reelsFields({ kicker: ["من المطبعة", "From the press"], title: ["شاهد الحبر على القماش", "Watch ink meet fabric"], text: ["", ""],
-      items: [
-        ["https://videos.pexels.com/video-files/6962434/6962434-sd_540_960_30fps.mp4", "https://images.pexels.com/videos/6962434/pexels-photo-6962434.jpeg?auto=compress&cs=tinysrgb&w=600", ["الشاشة", "The screen"], ["سحب الحبر", "Pulling ink"], ["طرق الطباعة", "Methods"], "#methods"],
-        ["https://videos.pexels.com/video-files/8085485/8085485-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8085485/pexels-photo-8085485.jpeg?auto=compress&cs=tinysrgb&w=600", ["المكبس", "The press"], ["حرارة وضغط", "Heat and pressure"], ["المنتجات", "Products"], "#products"],
-        ["https://videos.pexels.com/video-files/8086291/8086291-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8086291/pexels-photo-8086291.jpeg?auto=compress&cs=tinysrgb&w=600", ["التجفيف", "Curing"], ["قبل التغليف", "Before packing"], ["", ""], ""],
-        ["https://videos.pexels.com/video-files/8088572/8088572-sd_540_960_24fps.mp4", "https://images.pexels.com/videos/8088572/pexels-photo-8088572.jpeg?auto=compress&cs=tinysrgb&w=600", ["التسليم", "Delivery"], ["فتح الطلب", "Unboxing"], ["صمّم", "Design"], "#design"],
-      ] }),
-  },
-  {
-    title: "كوبون مثقّب (نافذة الخصم)",
-    icon: "sicon-star",
-    name: "press-offer",
-    props: { "min-height": "320px" },
-    fields: offerFields({ kicker: ["كوبون · قص هنا ✂", "Coupon · cut here ✂"], title: ["خصم على أول طباعة", "Off your first print"], text: ["أرسل التصميم واستخدم الكود، والبروفة مجانية دائماً.", "Send your design and use the code; the proof is always free."], percent: ["٢٠٪", "20%"], code: "INK20", note: ["على الطلبات من ١٠ قطع فأكثر.", "On orders of 10 pieces or more."], button: ["ابدأ التصميم", "Start designing"], image: IMG.press }),
   },
 ];
 

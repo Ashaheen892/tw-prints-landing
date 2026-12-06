@@ -60,11 +60,15 @@ export function hrefOf(value: unknown): string {
   return linkHref(value);
 }
 
-/** A price in the store currency, or the raw text if Salla is not on the page. */
+/** Saudi riyal. A store that already prices in SAR keeps Salla's own formatting. */
 export function priceText(amount: number): string {
+  const sar = `${localDigits(Math.round(amount).toLocaleString("en-US"))} ${t({ ar: "ر.س", en: "SAR" })}`;
   const api = (window as any).Salla;
   if (api?.money) {
-    try { return String(api.money(amount)); } catch { /* fall through */ }
+    try {
+      const formatted = String(api.money(amount)).trim();
+      if (/(?:ر\.?\s?س|\bSAR\b|\bSR\b)/.test(formatted) && !/(?:ج\.?\s?م|EGP|USD|\$|AED|د\.?\s?إ)/.test(formatted)) return formatted;
+    } catch { /* preview currency is not SAR */ }
   }
-  return `${localDigits(Math.round(amount).toLocaleString("en-US"))} ${t({ ar: "ر.س", en: "SAR" })}`;
+  return sar;
 }
